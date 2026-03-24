@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Джойстик «Мечта» — компьютерная мышь для неработающих рук</title>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;700;800&family=Mulish:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --bg: #f7f4ef;
+    --bg2: #eeeae2;
+    --ink: #1c1a17;
+    --ink-60: rgba(28,26,23,0.6);
+    --ink-35: rgba(28,26,23,0.35);
+    --orange: #f06030;
+    --orange-soft: #fff0eb;
+    --teal: #1a9e8e;
+    --teal-soft: #e6f7f5;
+    --amber: #e89020;
+    --amber-soft: #fff8e8;
+    --card: #ffffff;
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Mulish', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Geologica', sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 4rem;
+    background: rgba(247,244,239,0.88);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(28,26,23,0.07);
+  }
+  .nav-logo {
+    font-family: 'Geologica', sans-serif;
+    font-size: 1.15rem; font-weight: 800; color: var(--ink);
+    text-decoration: none; letter-spacing: -0.03em;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .nav-dot { width: 8px; height: 8px; background: var(--orange); border-radius: 50%; }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a { color: var(--ink-60); text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: color 0.2s; }
+  nav ul a:hover { color: var(--ink); }
+  .nav-cta { background: var(--orange) !important; color: #fff !important; padding: 0.55rem 1.3rem; border-radius: 2rem; font-weight: 600 !important; transition: transform 0.2s, box-shadow 0.2s !important; }
+  .nav-cta:hover { transform: translateY(-2px) !important; box-shadow: 0 6px 20px rgba(240,96,48,0.35) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 4rem;
+    padding: 9rem 4rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -10%; right: -5%;
+    width: 55vw; height: 55vw;
+    background: radial-gradient(circle, rgba(240,96,48,0.08) 0%, transparent 70%);
+    pointer-events: none; border-radius: 50%;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--orange-soft); color: var(--orange);
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.4rem 1rem; border-radius: 2rem; margin-bottom: 1.8rem;
+  }
+  .hero h1 { font-size: clamp(2.8rem, 5vw, 4.4rem); font-weight: 800; margin-bottom: 1.6rem; color: var(--ink); }
+  .hero h1 mark { background: none; color: var(--orange); }
+  .hero-desc { font-size: 1.1rem; color: var(--ink-60); max-width: 480px; line-height: 1.75; margin-bottom: 2.5rem; font-weight: 400; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    background: var(--orange); color: #fff; border: none;
+    padding: 1rem 2.4rem; border-radius: 3rem;
+    font-family: 'Mulish', sans-serif; font-size: 1rem; font-weight: 700;
+    cursor: pointer; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s; display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(240,96,48,0.4); }
+  .btn-ghost {
+    color: var(--ink); font-size: 0.95rem; font-weight: 600; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    border-bottom: 2px solid var(--ink-35); padding-bottom: 2px;
+    transition: border-color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--ink); }
+  .hero-trust { margin-top: 2.5rem; font-size: 0.82rem; color: var(--ink-35); display: flex; align-items: center; gap: 0.6rem; }
+  .trust-faces { display: flex; }
+  .trust-face {
+    width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--bg);
+    margin-right: -8px; display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem; font-weight: 700; color: #fff; font-family: 'Geologica', sans-serif;
+  }
+  .hero-visual { display: flex; justify-content: center; align-items: center; position: relative; }
+  .device-card {
+    background: var(--white); border-radius: 32px;
+    padding: 3.5rem; box-shadow: 0 24px 80px rgba(28,26,23,0.1), 0 4px 20px rgba(28,26,23,0.05);
+    position: relative; width: 100%; max-width: 400px;
+  }
+  .device-card::before {
+    content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+    border-radius: 34px;
+    background: linear-gradient(135deg, rgba(240,96,48,0.3), rgba(26,158,142,0.3), transparent 60%);
+    z-index: -1;
+  }
+  .device-badge {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    background: var(--teal-soft); color: var(--teal);
+    font-size: 0.72rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 2rem; letter-spacing: 0.04em;
+  }
+
+  /* PROOF STRIP */
+  .proof-strip {
+    background: var(--white); border-top: 1px solid rgba(28,26,23,0.07); border-bottom: 1px solid rgba(28,26,23,0.07);
+    padding: 1.8rem 4rem; display: flex; align-items: center; gap: 3rem; flex-wrap: wrap; justify-content: center;
+  }
+  .proof-item { display: flex; align-items: center; gap: 0.7rem; font-size: 0.88rem; color: var(--ink-60); font-weight: 500; }
+  .proof-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .proof-div { width: 1px; height: 24px; background: rgba(28,26,23,0.1); }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); margin-bottom: 0.9rem; }
+  .section-title { font-size: clamp(1.9rem, 3.5vw, 3rem); font-weight: 800; margin-bottom: 1rem; color: var(--ink); }
+  .section-sub { font-size: 1rem; color: var(--ink-60); max-width: 560px; line-height: 1.75; margin-bottom: 3.5rem; }
+
+  /* AUDIENCE */
+  .audience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .audience-card {
+    background: var(--white); border-radius: var(--radius); padding: 2.2rem;
+    transition: transform 0.3s, box-shadow 0.3s; position: relative; overflow: hidden;
+    border: 1.5px solid rgba(28,26,23,0.06);
+  }
+  .audience-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(28,26,23,0.1); }
+  .audience-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    border-radius: 0 0 var(--radius) var(--radius); transition: opacity 0.3s; opacity: 0;
+  }
+  .audience-card:hover::after { opacity: 1; }
+  .ac1::after { background: var(--orange); }
+  .ac2::after { background: var(--teal); }
+  .ac3::after { background: var(--amber); }
+  .aud-emoji { font-size: 2.4rem; margin-bottom: 1.2rem; display: block; }
+  .audience-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .audience-card p { font-size: 0.9rem; color: var(--ink-60); line-height: 1.7; }
+
+  /* HELPS */
+  .helps-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .helps-list { display: flex; flex-direction: column; }
+  .help-item {
+    display: flex; gap: 1.5rem; padding: 1.6rem 0;
+    border-bottom: 1px solid rgba(28,26,23,0.07); transition: padding-left 0.3s;
+  }
+  .help-item:last-child { border-bottom: none; }
+  .help-item:hover { padding-left: 0.5rem; }
+  .help-icon-wrap { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .help-item h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .help-item p { font-size: 0.88rem; color: var(--ink-60); line-height: 1.65; }
+  .usage-scenes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .scene-card { background: var(--white); border-radius: var(--radius); padding: 1.6rem; box-shadow: 0 4px 20px rgba(28,26,23,0.07); transition: transform 0.3s; }
+  .scene-card:hover { transform: translateY(-4px); }
+  .scene-card.tall { grid-row: span 2; display: flex; flex-direction: column; justify-content: flex-end; }
+  .scene-emoji { font-size: 2rem; margin-bottom: 0.8rem; display: block; }
+  .scene-card h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .scene-card p { font-size: 0.8rem; color: var(--ink-60); line-height: 1.5; }
+  .scene-bg { flex: 1; border-radius: 12px; margin-bottom: 1rem; min-height: 100px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+
+  /* WHY */
+  .why-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1.5px; background: rgba(28,26,23,0.07);
+    border-radius: var(--radius); overflow: hidden;
+  }
+  .why-cell { background: var(--white); padding: 2.5rem; transition: background 0.3s; }
+  .why-cell:hover { background: #fdfcfb; }
+  .why-num { font-family: 'Geologica', sans-serif; font-size: 2.8rem; font-weight: 800; line-height: 1; margin-bottom: 0.5rem; letter-spacing: -0.04em; }
+  .why-cell h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .why-cell p { font-size: 0.88rem; color: var(--ink-60); line-height: 1.65; }
+
+  /* STEPS */
+  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; position: relative; }
+  .steps-grid::before {
+    content: ''; position: absolute; top: 2.2rem; left: 12%; right: 12%; height: 1.5px;
+    background: repeating-linear-gradient(90deg, var(--orange) 0, var(--orange) 12px, transparent 12px, transparent 24px);
+    z-index: 0;
+  }
+  .step-card { background: var(--white); border-radius: var(--radius); padding: 1.8rem; position: relative; z-index: 1; transition: box-shadow 0.3s; }
+  .step-card:hover { box-shadow: 0 12px 40px rgba(28,26,23,0.1); }
+  .step-n { width: 44px; height: 44px; background: var(--orange); color: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: 'Geologica', sans-serif; font-size: 1rem; font-weight: 800; margin-bottom: 1.2rem; }
+  .step-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .step-card p { font-size: 0.84rem; color: var(--ink-60); line-height: 1.6; }
+
+  /* REVIEWS */
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .review-card { background: var(--bg); border-radius: var(--radius); padding: 2rem; transition: transform 0.3s; }
+  .review-card:hover { transform: translateY(-4px); }
+  .review-quote { font-size: 2rem; color: var(--orange); font-family: 'Geologica', sans-serif; line-height: 1; margin-bottom: 0.8rem; }
+  .review-text { font-size: 0.92rem; color: var(--ink); line-height: 1.75; font-style: italic; margin-bottom: 1.5rem; }
+  .review-author { display: flex; align-items: center; gap: 0.8rem; }
+  .review-ava { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Geologica', sans-serif; font-size: 0.8rem; font-weight: 700; color: #fff; flex-shrink: 0; }
+  .review-author-info .name { font-size: 0.88rem; font-weight: 700; }
+  .review-author-info .role { font-size: 0.78rem; color: var(--ink-35); }
+
+  /* SPECS */
+  .specs-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem; align-items: start; }
+  .spec-list { display: flex; flex-direction: column; }
+  .spec-row { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; border-bottom: 1px solid rgba(28,26,23,0.07); gap: 2rem; }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-label { font-size: 0.9rem; color: var(--ink-60); font-weight: 500; }
+  .spec-value { font-size: 0.9rem; font-weight: 700; text-align: right; }
+  .check { color: var(--teal); }
+  .price-box { background: var(--orange-soft); border: 2px solid var(--orange); border-radius: var(--radius); padding: 2.5rem; text-align: center; position: sticky; top: 6rem; }
+  .price-eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); margin-bottom: 0.8rem; }
+  .price-main { font-family: 'Geologica', sans-serif; font-size: 3rem; font-weight: 800; color: var(--ink); letter-spacing: -0.04em; line-height: 1; margin-bottom: 0.4rem; }
+  .price-note { font-size: 0.82rem; color: var(--ink-60); margin-bottom: 1.8rem; line-height: 1.5; }
+  .price-compare { font-size: 0.8rem; color: var(--ink-35); background: rgba(28,26,23,0.05); padding: 0.6rem 1rem; border-radius: 0.7rem; margin-bottom: 1.5rem; line-height: 1.5; }
+  .price-compare s { text-decoration-color: var(--orange); }
+
+  /* FAQ */
+  .faq-list { max-width: 680px; }
+  .faq-item { border-bottom: 1px solid rgba(28,26,23,0.1); overflow: hidden; }
+  .faq-q { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 0; cursor: pointer; font-size: 0.97rem; font-weight: 600; gap: 1.5rem; user-select: none; transition: color 0.2s; }
+  .faq-q:hover { color: var(--orange); }
+  .faq-arrow { width: 28px; height: 28px; background: var(--bg2); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.3s, background 0.2s; font-size: 0.9rem; }
+  .faq-item.open .faq-arrow { transform: rotate(45deg); background: var(--orange-soft); color: var(--orange); }
+  .faq-a { font-size: 0.9rem; color: var(--ink-60); line-height: 1.75; max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; }
+  .faq-item.open .faq-a { max-height: 300px; padding-bottom: 1.4rem; }
+
+  /* PARTNERS */
+  .partners-section { background: var(--bg2); text-align: center; }
+  .partners-logos { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-top: 2.5rem; }
+  .partner-badge { background: var(--white); border-radius: var(--radius-sm); padding: 1rem 1.8rem; font-size: 0.88rem; font-weight: 600; color: var(--ink-60); box-shadow: 0 2px 12px rgba(28,26,23,0.06); transition: color 0.3s, box-shadow 0.3s; }
+  .partner-badge:hover { color: var(--teal); box-shadow: 0 4px 20px rgba(28,26,23,0.1); }
+
+  /* CTA */
+  .cta-section { background: var(--ink); color: var(--white); text-align: center; padding: 7rem 4rem; position: relative; overflow: hidden; }
+  .cta-section::before { content: ''; position: absolute; top: -50%; left: -20%; width: 60%; height: 200%; background: radial-gradient(circle, rgba(240,96,48,0.15) 0%, transparent 60%); pointer-events: none; }
+  .cta-section::after { content: ''; position: absolute; bottom: -30%; right: -10%; width: 40%; height: 150%; background: radial-gradient(circle, rgba(26,158,142,0.12) 0%, transparent 60%); pointer-events: none; }
+  .cta-section .section-title { color: var(--white); max-width: 640px; margin: 0 auto 1rem; }
+  .cta-section .section-sub { color: rgba(255,255,255,0.6); margin: 0 auto 3rem; }
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+  .btn-white { background: var(--white); color: var(--ink); padding: 1.1rem 2.8rem; border-radius: 3rem; font-family: 'Mulish', sans-serif; font-size: 1rem; font-weight: 700; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; display: inline-block; }
+  .btn-white:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.25); }
+  .btn-outline-white { background: transparent; color: rgba(255,255,255,0.85); border: 1.5px solid rgba(255,255,255,0.3); padding: 1.1rem 2.8rem; border-radius: 3rem; font-family: 'Mulish', sans-serif; font-size: 1rem; font-weight: 600; text-decoration: none; transition: border-color 0.2s, color 0.2s; display: inline-block; }
+  .btn-outline-white:hover { border-color: rgba(255,255,255,0.7); color: #fff; }
+  .cta-contacts { display: flex; gap: 3rem; justify-content: center; margin-top: 3.5rem; flex-wrap: wrap; position: relative; z-index: 1; }
+  .cta-contact-item { text-align: left; }
+  .cta-contact-label { font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 0.4rem; }
+  .cta-contact-info { font-size: 0.9rem; color: rgba(255,255,255,0.75); }
+  .cta-contact-info a { color: rgba(255,255,255,0.75); text-decoration: none; }
+  .cta-contact-info a:hover { color: #fff; }
+
+  /* FOOTER */
+  footer { background: var(--ink); border-top: 1px solid rgba(255,255,255,0.07); padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; color: rgba(255,255,255,0.35); font-size: 0.82rem; }
+  .footer-logo { font-family: 'Geologica', sans-serif; font-weight: 700; color: rgba(255,255,255,0.6); font-size: 0.95rem; }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media(max-width:900px){
+    nav{ padding:1rem 1.5rem; } nav ul{ display:none; }
+    .hero{ grid-template-columns:1fr; padding:7rem 1.5rem 3rem; gap:2rem; }
+    .hero-visual{ display:none; }
+    section{ padding:4rem 1.5rem; }
+    .audience-grid,.reviews-grid{ grid-template-columns:1fr; }
+    .helps-layout{ grid-template-columns:1fr; gap:2.5rem; }
+    .usage-scenes{ display:none; }
+    .why-grid{ grid-template-columns:1fr; }
+    .steps-grid{ grid-template-columns:1fr 1fr; }
+    .steps-grid::before{ display:none; }
+    .specs-layout{ grid-template-columns:1fr; }
+    .price-box{ position:static; }
+    footer{ flex-direction:column; padding:1.5rem; }
+    .proof-strip{ padding:1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#"><span class="nav-dot"></span>Джойстик «Мечта»</a>
+  <ul>
+    <li><a href="#helps">Как помогает</a></li>
+    <li><a href="#specs">Характеристики</a></li>
+    <li><a href="#faq">Вопросы</a></li>
+    <li><a href="#order" class="nav-cta">Заказать</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><circle cx="5" cy="5" r="5"/></svg>
+      Сделано в России · для жизни без ограничений
+    </div>
+    <h1>Компьютер —<br><mark>в твоих руках</mark></h1>
+    <p class="hero-desc">
+      Специальный джойстик для детей и взрослых с ДЦП и ограниченной моторикой.
+      Учиться, работать, общаться — самостоятельно, без посторонней помощи.
+    </p>
+    <div class="hero-actions">
+      <a href="#order" class="btn-primary">Узнать цену и заказать</a>
+      <a href="#helps" class="btn-ghost">Как это работает →</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-faces">
+        <div class="trust-face" style="background:#e07050">НМ</div>
+        <div class="trust-face" style="background:#2a8e80">АК</div>
+        <div class="trust-face" style="background:#c07830">ВС</div>
+        <div class="trust-face" style="background:#5060c0">ЕП</div>
+      </div>
+      &nbsp;Уже помогает семьям по всей России
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="device-card">
+      <div class="device-badge">✓ Российское производство</div>
+      <svg viewBox="0 0 320 340" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%">
+        <ellipse cx="160" cy="300" rx="100" ry="22" fill="rgba(28,26,23,0.07)"/>
+        <rect x="55" y="262" width="210" height="60" rx="18" fill="#f0ece4" stroke="rgba(28,26,23,0.12)" stroke-width="1.5"/>
+        <rect x="65" y="268" width="190" height="10" rx="5" fill="rgba(255,255,255,0.7)"/>
+        <rect x="95" y="175" width="130" height="105" rx="16" fill="#fff" stroke="rgba(28,26,23,0.1)" stroke-width="1.5"/>
+        <rect x="107" y="188" width="44" height="34" rx="10" fill="rgba(240,96,48,0.1)" stroke="#f06030" stroke-width="1.5"/>
+        <rect x="157" y="188" width="44" height="34" rx="10" fill="rgba(240,96,48,0.1)" stroke="#f06030" stroke-width="1.5"/>
+        <text x="129" y="208" text-anchor="middle" font-family="Mulish" font-size="9" font-weight="600" fill="#f06030">ЛКМ</text>
+        <text x="179" y="208" text-anchor="middle" font-family="Mulish" font-size="9" font-weight="600" fill="#f06030">ПКМ</text>
+        <rect x="115" y="231" width="26" height="26" rx="7" fill="#e6f7f5" stroke="#1a9e8e" stroke-width="1.5"/>
+        <rect x="145" y="231" width="26" height="26" rx="7" fill="#e6f7f5" stroke="#1a9e8e" stroke-width="1.5"/>
+        <rect x="175" y="231" width="26" height="26" rx="7" fill="#e6f7f5" stroke="#1a9e8e" stroke-width="1.5"/>
+        <text x="128" y="248" text-anchor="middle" font-size="12" fill="#1a9e8e">←</text>
+        <text x="158" y="248" text-anchor="middle" font-size="11" fill="#1a9e8e">↕</text>
+        <text x="188" y="248" text-anchor="middle" font-size="12" fill="#1a9e8e">→</text>
+        <rect x="115" y="263" width="86" height="14" rx="5" fill="#fff8e8" stroke="#e89020" stroke-width="1.5"/>
+        <text x="158" y="273" text-anchor="middle" font-family="Mulish" font-size="8" font-weight="600" fill="#e89020">СКОРОСТЬ</text>
+        <rect x="148" y="98" width="24" height="85" rx="12" fill="url(#shaftG)" stroke="rgba(28,26,23,0.08)" stroke-width="1.5"/>
+        <circle cx="160" cy="86" r="36" fill="url(#ballG)" stroke="rgba(28,26,23,0.08)" stroke-width="2"/>
+        <ellipse cx="150" cy="72" rx="13" ry="8" fill="rgba(255,255,255,0.35)"/>
+        <ellipse cx="160" cy="86" rx="54" ry="15" fill="none" stroke="rgba(240,96,48,0.15)" stroke-width="1" stroke-dasharray="5 7"/>
+        <path d="M248 285 Q278 288 285 260" stroke="rgba(28,26,23,0.15)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <rect x="279" y="248" width="18" height="9" rx="3" fill="#bbb" stroke="rgba(28,26,23,0.1)" stroke-width="1"/>
+        <rect x="210" y="68" width="82" height="24" rx="8" fill="#fff8e8" stroke="rgba(232,144,32,0.3)" stroke-width="1"/>
+        <text x="251" y="83" text-anchor="middle" font-family="Mulish" font-size="8.5" font-weight="600" fill="#e89020">Эргономика ✓</text>
+        <rect x="25" y="220" width="72" height="24" rx="8" fill="#e6f7f5" stroke="rgba(26,158,142,0.3)" stroke-width="1"/>
+        <text x="61" y="235" text-anchor="middle" font-family="Mulish" font-size="8.5" font-weight="600" fill="#1a9e8e">🇷🇺 Россия</text>
+        <defs>
+          <linearGradient id="shaftG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#f06030"/><stop offset="100%" stop-color="#c03010"/>
+          </linearGradient>
+          <radialGradient id="ballG" cx="38%" cy="32%" r="65%">
+            <stop offset="0%" stop-color="#ff8050"/><stop offset="100%" stop-color="#c03010"/>
+          </radialGradient>
+        </defs>
+      </svg>
+      <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(28,26,23,0.07);display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-35);margin-bottom:0.2rem">Цена</div>
+          <div style="font-family:'Geologica',sans-serif;font-size:1.5rem;font-weight:800;color:var(--ink);letter-spacing:-0.03em">45 000 ₽</div>
+        </div>
+        <a href="#order" class="btn-primary" style="padding:0.7rem 1.5rem;font-size:0.88rem">Заказать →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF STRIP -->
+<div class="proof-strip reveal">
+  <div class="proof-item"><div class="proof-icon" style="background:#e6f7f5">🏥</div><span>Одобрено реабилитационными центрами</span></div>
+  <div class="proof-div"></div>
+  <div class="proof-item"><div class="proof-icon" style="background:#fff0eb">🇷🇺</div><span>Произведено в России</span></div>
+  <div class="proof-div"></div>
+  <div class="proof-item"><div class="proof-icon" style="background:#fff8e8">🔧</div><span>Ремонт и поддержка в РФ</span></div>
+  <div class="proof-div"></div>
+  <div class="proof-item"><div class="proof-icon" style="background:#e6f7f5">💬</div><span>Создано человеком с ДЦП</span></div>
+</div>
+
+<!-- FOR WHOM -->
+<section id="audience">
+  <div class="reveal">
+    <div class="section-tag">Для кого</div>
+    <h2 class="section-title">«Мечта» создана для вас,<br>если…</h2>
+    <p class="section-sub">Устройство подходит всем, кому сложно или невозможно пользоваться обычной мышью из-за спазма или слабости в руках.</p>
+  </div>
+  <div class="audience-grid reveal">
+    <div class="audience-card ac1">
+      <span class="aud-emoji">🧒</span>
+      <h3>Ваш ребёнок с ДЦП</h3>
+      <p>Ребёнок хочет учиться онлайн, играть и общаться с друзьями, но не может удержать обычную мышь. «Мечта» даёт ему настоящую самостоятельность — без вашей постоянной помощи рядом.</p>
+    </div>
+    <div class="audience-card ac2">
+      <span class="aud-emoji">🙋</span>
+      <h3>Вы сами с ДЦП или ограниченной моторикой</h3>
+      <p>Спастика или неработающие руки мешают работать за ПК? Джойстик создан человеком с ДЦП на основе 8 лет личного опыта — он знает, что нужно именно вам.</p>
+    </div>
+    <div class="audience-card ac3">
+      <span class="aud-emoji">🏥</span>
+      <h3>Реабилитационный центр</h3>
+      <p>Ищете доступное российское оборудование для занятий? «Мечта» — единственный отечественный многофункциональный джойстик с сервисной поддержкой внутри страны.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT HELPS -->
+<section id="helps" style="background:var(--white)">
+  <div class="helps-layout">
+    <div>
+      <div class="reveal">
+        <div class="section-tag">Как помогает</div>
+        <h2 class="section-title">Открывает мир,<br>который был закрыт</h2>
+        <p class="section-sub">Когда руки не слушаются — компьютер кажется недоступным. «Мечта» это меняет.</p>
+      </div>
+      <div class="helps-list reveal">
+        <div class="help-item">
+          <div class="help-icon-wrap" style="background:#fff0eb">📚</div>
+          <div>
+            <h4>Учёба и домашние задания</h4>
+            <p>Онлайн-уроки, образовательные платформы, выполнение заданий — всё самостоятельно, без постоянной помощи мамы или воспитателя.</p>
+          </div>
+        </div>
+        <div class="help-item">
+          <div class="help-icon-wrap" style="background:#e6f7f5">💬</div>
+          <div>
+            <h4>Общение с друзьями</h4>
+            <p>ВКонтакте, мессенджеры, видеозвонки — ребёнок сам пишет сообщения и общается с теми, кто ему дорог.</p>
+          </div>
+        </div>
+        <div class="help-item">
+          <div class="help-icon-wrap" style="background:#fff8e8">🎨</div>
+          <div>
+            <h4>Творчество и досуг</h4>
+            <p>Рисование, видеоигры, просмотр фильмов — полноценный отдых наравне со всеми детьми.</p>
+          </div>
+        </div>
+        <div class="help-item">
+          <div class="help-icon-wrap" style="background:#f0ebff">💼</div>
+          <div>
+            <h4>Работа и карьера</h4>
+            <p>Для взрослых с ДЦП — возможность работать удалённо, строить профессиональный путь и быть независимым.</p>
+          </div>
+        </div>
+        <div class="help-item">
+          <div class="help-icon-wrap" style="background:#e8f8e8">🧠</div>
+          <div>
+            <h4>Реабилитационный эффект</h4>
+            <p>Физическое движение рукой тренирует связь между рукой и мозгом. Джойстик помогает не только работать, но и восстанавливаться.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="usage-scenes reveal">
+      <div class="scene-card tall" style="background:var(--orange-soft)">
+        <div class="scene-bg" style="background:rgba(240,96,48,0.1)">📖</div>
+        <h4>Самостоятельная учёба</h4>
+        <p>Онлайн-уроки без помощи мамы</p>
+      </div>
+      <div class="scene-card" style="background:var(--teal-soft)">
+        <span class="scene-emoji">💬</span>
+        <h4>Своя переписка</h4>
+        <p>Пишет сам, как все</p>
+      </div>
+      <div class="scene-card" style="background:var(--amber-soft)">
+        <span class="scene-emoji">🎮</span>
+        <h4>Игры и досуг</h4>
+        <p>Полноценный отдых</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY MECHTA -->
+<section>
+  <div class="reveal">
+    <div class="section-tag">Почему «Мечта»</div>
+    <h2 class="section-title">Чем отличается от других</h2>
+    <p class="section-sub">На рынке есть аналоги. Но ни один из них не создавался специально для работы — и не стоит разумных денег.</p>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-cell">
+      <div class="why-num" style="color:var(--orange)">45к ₽</div>
+      <h3>В 2–4 раза дешевле зарубежных</h3>
+      <p>Иностранные аналоги стоят от 70 000 до 188 000 ₽. «Мечта» даёт тот же результат за доступную цену — и её можно отремонтировать в России.</p>
+    </div>
+    <div class="why-cell">
+      <div class="why-num" style="color:var(--teal)">100%</div>
+      <h3>Полноценная работа с компьютером</h3>
+      <p>Большинство аналогов — игровые, они не дают полного управления ПК. «Мечта» создана для настоящей работы: учёбы, общения, профессиональных задач.</p>
+    </div>
+    <div class="why-cell">
+      <div class="why-num" style="color:var(--amber)">8 лет</div>
+      <h3>Создано пользователем с ДЦП</h3>
+      <p>Автор Татьяна Чурзина сама использует джойстик 8 лет. Каждая деталь — результат личного опыта, а не теоретических расчётов инженеров.</p>
+    </div>
+    <div class="why-cell">
+      <div class="why-num" style="color:#a060e0">🛠</div>
+      <h3>Ремонт и поддержка в России</h3>
+      <p>Зарубежные устройства ломаются — и всё. «Мечту» можно починить. Мы всегда на связи: поможем настроить и решить любой вопрос.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO GET -->
+<section id="howto">
+  <div class="reveal">
+    <div class="section-tag">Как получить</div>
+    <h2 class="section-title">Четыре простых шага</h2>
+    <p class="section-sub">От первого сообщения — до самостоятельной работы за компьютером.</p>
+  </div>
+  <div class="steps-grid reveal">
+    <div class="step-card">
+      <div class="step-n">1</div>
+      <h4>Напишите нам</h4>
+      <p>Расскажите о ситуации — мы ответим на все вопросы и поможем понять, подойдёт ли джойстик именно вашему ребёнку.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-n">2</div>
+      <h4>Обсудим условия</h4>
+      <p>Договоримся о стоимости и доставке. Для реабилитационных центров — особые условия пилотного сотрудничества.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-n">3</div>
+      <h4>Получите джойстик</h4>
+      <p>Доставим по всей России. Вместе с устройством — подробная инструкция по подключению и использованию.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-n">4</div>
+      <h4>Мы всегда рядом</h4>
+      <p>Поможем настроить, ответим на вопросы, починим при необходимости. Это не разовая покупка — это долгосрочные отношения.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section style="background:var(--white)">
+  <div class="reveal">
+    <div class="section-tag">Отзывы</div>
+    <h2 class="section-title">Что говорят семьи</h2>
+  </div>
+  <div class="reviews-grid reveal">
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text">Сын впервые в жизни самостоятельно написал сообщение другу. Он был так горд! Я не могла сдержать слёзы. До этого мы перепробовали два зарубежных варианта — ни один не подошёл.</p>
+      <div class="review-author">
+        <div class="review-ava" style="background:#e07050">НМ</div>
+        <div class="review-author-info">
+          <div class="name">Наталья М.</div>
+          <div class="role">Мама ребёнка с ДЦП, Волгоград</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text">Мне 24 года, у меня спастический тетрапарез. Уже несколько месяцев работаю удалённо дизайнером — благодаря «Мечте». Это изменило всю мою жизнь.</p>
+      <div class="review-author">
+        <div class="review-ava" style="background:#2a8e80">АК</div>
+        <div class="review-author-info">
+          <div class="name">Артём К.</div>
+          <div class="role">Пользователь с ДЦП, Москва</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <p class="review-text">Используем «Мечту» в занятиях с детьми уже полгода. Видим прогресс в работе с компьютером и заметное улучшение моторики. Очень рекомендуем коллегам.</p>
+      <div class="review-author">
+        <div class="review-ava" style="background:#5060c0">ЕП</div>
+        <div class="review-author-info">
+          <div class="name">Елена П.</div>
+          <div class="role">Специалист реабилитационного центра</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section id="specs">
+  <div class="specs-layout">
+    <div>
+      <div class="reveal">
+        <div class="section-tag">Характеристики</div>
+        <h2 class="section-title">Что умеет джойстик</h2>
+        <p class="section-sub">Всё необходимое для полноценной работы с компьютером — в одном устройстве.</p>
+      </div>
+      <div class="spec-list reveal">
+        <div class="spec-row"><span class="spec-label">Левая и правая кнопки мыши (ЛКМ / ПКМ)</span><span class="spec-value check">✓ Есть</span></div>
+        <div class="spec-row"><span class="spec-label">Перемещение курсора во всех направлениях</span><span class="spec-value check">✓ Есть</span></div>
+        <div class="spec-row"><span class="spec-label">Регулировка скорости курсора</span><span class="spec-value check">✓ Есть</span></div>
+        <div class="spec-row"><span class="spec-label">Эргономичная ручка (округлые края)</span><span class="spec-value check">✓ Да</span></div>
+        <div class="spec-row"><span class="spec-label">Кнопки доступны при неработающей руке</span><span class="spec-value check">✓ Да</span></div>
+        <div class="spec-row"><span class="spec-label">Подключение</span><span class="spec-value">USB · Plug & Play</span></div>
+        <div class="spec-row"><span class="spec-label">Совместимость</span><span class="spec-value">Windows, macOS</span></div>
+        <div class="spec-row"><span class="spec-label">Производство</span><span class="spec-value">🇷🇺 Россия</span></div>
+        <div class="spec-row"><span class="spec-label">Ремонт и гарантия</span><span class="spec-value check">✓ В России</span></div>
+        <div class="spec-row"><span class="spec-label">Реабилитационный эффект</span><span class="spec-value check">✓ Подтверждён</span></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="price-box" id="order">
+        <div class="price-eyebrow">Стоимость</div>
+        <div class="price-main">45 000 ₽</div>
+        <div class="price-note">Проводная версия. Беспроводная — скоро.</div>
+        <div class="price-compare">Зарубежные аналоги: <s>от 70 000 до 188 000 ₽</s><br>Экономия: от 25 000 ₽</div>
+        <a href="mailto:Mechta-tatyana@mail.ru" class="btn-primary" style="width:100%;text-align:center;display:block;padding:1rem">Написать и заказать</a>
+        <div style="margin-top:1rem;font-size:0.8rem;color:var(--ink-60);line-height:1.6">Отвечаем в течение дня. Расскажем об условиях доставки и тестирования.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--white)">
+  <div class="reveal">
+    <div class="section-tag">Частые вопросы</div>
+    <h2 class="section-title">Отвечаем честно</h2>
+  </div>
+  <div class="faq-list reveal">
+    <div class="faq-item">
+      <div class="faq-q">Подойдёт ли джойстик моему ребёнку? У него сильный спазм.<span class="faq-arrow">+</span></div>
+      <div class="faq-a">Джойстик создан специально для людей со спазмом и ограниченной моторикой. Все кнопки расположены в зоне досягаемости неработающей руки, ручка округлая, регулировка скорости позволяет адаптировать устройство под конкретного пользователя. Напишите нам — расскажем подробнее.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Нужны ли специальные навыки или программы для установки?<span class="faq-arrow">+</span></div>
+      <div class="faq-a">Нет. Джойстик подключается через USB — компьютер распознаёт его автоматически, как обычную мышь. Никаких драйверов и сложных настроек. Мы пришлём инструкцию, а если возникнут вопросы — поможем онлайн.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Что если устройство сломается?<span class="faq-arrow">+</span></div>
+      <div class="faq-a">Мы ремонтируем джойстик в России — это одно из ключевых отличий от зарубежных аналогов. Свяжитесь с нами, договоримся об отправке или ремонте на месте.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Можно ли попробовать до покупки?<span class="faq-arrow">+</span></div>
+      <div class="faq-a">Мы открыты к диалогу. Напишите нам — обсудим возможность тестирования. Для реабилитационных центров и организаций есть отдельные условия пилотного использования.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Сколько времени нужно, чтобы привыкнуть?<span class="faq-arrow">+</span></div>
+      <div class="faq-a">По опыту пользователей — от нескольких дней до 2–3 недель. Рекомендуем начинать с коротких сессий, постепенно увеличивая время. Мы сопровождаем каждого пользователя на этапе привыкания.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Можно ли оплатить через фонд или сертификат ТСР?<span class="faq-arrow">+</span></div>
+      <div class="faq-a">Мы работаем над включением джойстика в официальный список ТСР (технических средств реабилитации). Уже сейчас можем помочь оформить документы для фондов и благотворительных организаций — напишите нам.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners-section">
+  <div class="reveal">
+    <div class="section-tag" style="display:inline-block">Партнёры</div>
+    <h2 class="section-title">Нас поддерживают</h2>
+    <p class="section-sub" style="margin:0 auto">Ведущие реабилитационные центры и институты России готовы к совместной работе с «Мечтой».</p>
+    <div class="partners-logos">
+      <div class="partner-badge">🏥 НМИЦ детской травматологии им. Г.И. Турнера</div>
+      <div class="partner-badge">🏫 ГБОУ Центр «Динамика»</div>
+      <div class="partner-badge">🔬 Технопарк Югры</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="reveal" style="position:relative;z-index:1">
+    <div class="section-tag" style="color:rgba(255,255,255,0.5);display:inline-block">Напишите нам</div>
+    <h2 class="section-title">Мечта —<br>в твоих руках</h2>
+    <p class="section-sub">Задайте любой вопрос, расскажите о ситуации — ответим честно и поможем разобраться, подойдёт ли джойстик именно вам.</p>
+    <div class="cta-actions">
+      <a href="mailto:Mechta-tatyana@mail.ru" class="btn-white">Написать Татьяне</a>
+      <a href="https://t.me/Sataxe" target="_blank" class="btn-outline-white">Telegram Александра</a>
+    </div>
+    <div class="cta-contacts">
+      <div class="cta-contact-item">
+        <div class="cta-contact-label">Татьяна Чурзина · Автор проекта</div>
+        <div class="cta-contact-info">
+          <a href="mailto:Mechta-tatyana@mail.ru">Mechta-tatyana@mail.ru</a><br>
+          <a href="https://vk.com/mechta_tatyana" target="_blank">VK: @mechta_tatyana</a>
+        </div>
+      </div>
+      <div class="cta-contact-item">
+        <div class="cta-contact-label">Александр Дубовик · Менеджер</div>
+        <div class="cta-contact-info">
+          <a href="https://t.me/Sataxe" target="_blank">Telegram: @Sataxe</a><br>
+          <a href="mailto:dubovik.ar@mipt.ru">dubovik.ar@mipt.ru</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Джойстик «Мечта»</div>
+  <div>Инклюзивный проект · Россия · 2026</div>
+  <div>Оборудование для неработающих рук</div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  document.querySelectorAll('.audience-grid, .reviews-grid, .steps-grid, .helps-list').forEach(parent => {
+    [...parent.children].forEach((child, i) => { child.style.transitionDelay = `${i * 0.1}s`; });
+  });
+
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
